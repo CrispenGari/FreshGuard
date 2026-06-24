@@ -6,6 +6,7 @@ import { Alert } from "react-native";
 import { ReactNativeFile } from "apollo-upload-client";
 import * as rnMimeTypes from "react-native-mime-types";
 import mime from "mime";
+import * as FileSystem from "expo-file-system";
 
 export const getMimeType = (url: string) => mime.getType(url) || undefined;
 
@@ -57,4 +58,21 @@ export const onFetchUpdateAsync = async () => {
 export const getRandomItem = <T>(items: T[]) => {
   const randomIndex = Math.floor(Math.random() * items.length);
   return items[randomIndex];
+};
+
+export const getFileSize = async (fileUri: string) => {
+  const response = await fetch(fileUri);
+  const blob = await response.blob();
+  return blob.size;
+};
+
+export const fileSizeToReadable = (bytes: number): string => {
+  let num = bytes;
+  for (const unit of ["bytes", "KB", "MB", "GB", "TB"]) {
+    if (num < 1024.0) {
+      return `${num.toFixed(2)} ${unit}`;
+    }
+    num /= 1024.0;
+  }
+  return `${num.toFixed(2)} TB`;
 };

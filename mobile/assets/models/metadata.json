@@ -1,5 +1,5 @@
-[
-  {
+{
+  "products": {
     "input_name": "input",
     "output_name": "logits",
     "input_size": [
@@ -24,7 +24,7 @@
       0.27982455492019653
     ]
   },
-  {
+  "banana": {
     "input_name": "input",
     "output_name": "logits",
     "input_size": [
@@ -46,7 +46,7 @@
       0.30734729766845703
     ]
   },
-  {
+  "apple": {
     "input_name": "input",
     "output_name": "logits",
     "input_size": [
@@ -68,7 +68,7 @@
       0.33851107954978943
     ]
   },
-  {
+  "orange": {
     "input_name": "input",
     "output_name": "logits",
     "input_size": [
@@ -90,7 +90,7 @@
       0.2942478358745575
     ]
   },
-  {
+  "tomato": {
     "input_name": "input",
     "output_name": "logits",
     "input_size": [
@@ -112,7 +112,7 @@
       0.25911709666252136
     ]
   },
-  {
+  "carrot": {
     "input_name": "input",
     "output_name": "logits",
     "input_size": [
@@ -134,4 +134,4 @@
       0.23531359434127808
     ]
   }
-]
+}

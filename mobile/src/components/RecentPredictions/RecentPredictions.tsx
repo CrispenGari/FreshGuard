@@ -38,7 +38,8 @@ const RecentPredictions = () => {
             marginBottom: 5,
           }}
         >
-          Quickly access your recent predictions on leaf images.
+          Quickly view your recent predictions and results. You can also access
+          your full history in the history section.
         </Text>
       </View>
 

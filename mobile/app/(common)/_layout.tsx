@@ -2,6 +2,7 @@ import React from "react";
 import { Stack } from "expo-router";
 import PredictHeader from "@/src/components/Headers/PredictHeader";
 import ResultsHeader from "@/src/components/Headers/ResultsHeader";
+import ScannerHeader from "@/src/components/Headers/ScannerHeader";
 
 const Layout = () => {
   return (
@@ -19,6 +20,12 @@ const Layout = () => {
         }}
       />
       <Stack.Screen name="image-viewer" />
+      <Stack.Screen
+        name="scanner"
+        options={{
+          header: () => <ScannerHeader />,
+        }}
+      />
     </Stack>
   );
 };

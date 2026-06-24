@@ -33,7 +33,7 @@ const Page = () => {
               style={StyleSheet.absoluteFill}
             />
           ),
-          headerTitleStyle: { fontFamily: FONTS.bold, color: COLORS.black },
+          headerTitleStyle: { fontFamily: FONTS.bold, color: COLORS.white },
           headerLeft: () => (
             <TouchableOpacity
               style={{ width: 40 }}
@@ -50,7 +50,7 @@ const Page = () => {
                 }
               }}
             >
-              <Ionicons name="chevron-back" size={20} color={COLORS.black} />
+              <Ionicons name="chevron-back" size={20} color={COLORS.white} />
             </TouchableOpacity>
           ),
         }}
@@ -58,7 +58,7 @@ const Page = () => {
       <RootSiblingParent>
         <BlurView
           intensity={100}
-          tint="extraLight"
+          tint="dark"
           style={{ flex: 1, justifyContent: "center", alignItems: "center" }}
         >
           <ImageZoom

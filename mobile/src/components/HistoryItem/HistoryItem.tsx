@@ -32,31 +32,32 @@ const HistoryItem = ({ item }: { item: THistory }) => {
   const { remove } = useHistoryStore();
 
   const plotsData = React.useMemo(() => {
-    const { disease_probabilities, plant_probabilities } = item.prediction;
-    const plant = plant_probabilities.map((plant) => {
-      const probability = plant.probability * 100;
+    const { condition_probabilities, fruit_probabilities } = item.prediction;
+    const condition = condition_probabilities.map((condition) => {
+      const probability = condition.probability * 100;
       return {
         value: probability,
-        plant: `${plant.class_label} (${plant.label}) • ${probability.toFixed(0)}%`,
-        frontColor: PLOT_COLORS[plant.label],
-        color: PLOT_COLORS[plant.label],
+        condition: `${condition.class_label} (${condition.label}) • ${probability.toFixed(0)}%`,
+        frontColor: PLOT_COLORS[condition.label],
+        color: PLOT_COLORS[condition.label],
       };
     });
-    const disease = disease_probabilities.map((disease) => {
-      const probability = disease.probability * 100;
+    const fruit = fruit_probabilities.map((fruit) => {
+      const probability = fruit.probability * 100;
       return {
         value: probability,
-        disease: `${disease.class_label} (${disease.label}) • ${probability.toFixed(0)}%`,
-        frontColor: PLOT_COLORS[disease.label],
-        color: PLOT_COLORS[disease.label],
+        fruit: `${fruit.class_label} (${fruit.label}) • ${probability.toFixed(0)}%`,
+        frontColor: PLOT_COLORS[fruit.label],
+        color: PLOT_COLORS[fruit.label],
       };
     });
 
     return {
-      plant,
-      disease,
+      condition,
+      fruit,
     };
   }, [item]);
+
   return (
     <Card
       style={{
@@ -127,8 +128,8 @@ const HistoryItem = ({ item }: { item: THistory }) => {
                 color: COLORS.black,
               }}
             >
-              Based on the provided images, {APP_NAME} predict a plant leaf as
-              of "{item.prediction.plant_prediction.class_label}".{" "}
+              Based on the provided image, {APP_NAME} predict a product as "
+              {item.prediction.fruit_prediction.class_label}".{" "}
             </Text>
           </View>
           <View
@@ -144,7 +145,7 @@ const HistoryItem = ({ item }: { item: THistory }) => {
                 isAnimated
                 animationDuration={300}
                 innerRadius={25}
-                data={plotsData.plant}
+                data={plotsData.fruit}
                 radius={40}
                 centerLabelComponent={() => {
                   return (
@@ -159,7 +160,7 @@ const HistoryItem = ({ item }: { item: THistory }) => {
                           fontFamily: FONTS.regular,
                         }}
                       >
-                        Plant
+                        {item.prediction.fruit_prediction.class_label}
                       </Text>
                     </View>
                   );
@@ -173,11 +174,11 @@ const HistoryItem = ({ item }: { item: THistory }) => {
                   marginTop: 5,
                 }}
               >
-                {plotsData.plant.map((data, index) => (
+                {plotsData.fruit.map((data, index) => (
                   <LegendItem
-                    label={data.plant}
+                    label={data.fruit}
                     key={index}
-                    color={data.color}
+                    color={data.frontColor}
                     dotStyle={{ width: 10, height: 10, borderRadius: 10 }}
                     labelStyle={{
                       fontSize: 10,
@@ -196,7 +197,7 @@ const HistoryItem = ({ item }: { item: THistory }) => {
                 isAnimated
                 animationDuration={300}
                 innerRadius={25}
-                data={plotsData.disease}
+                data={plotsData.condition}
                 radius={40}
                 centerLabelComponent={() => {
                   return (
@@ -211,7 +212,7 @@ const HistoryItem = ({ item }: { item: THistory }) => {
                           fontFamily: FONTS.regular,
                         }}
                       >
-                        Disease
+                        {item.prediction.condition_prediction.class_label}
                       </Text>
                     </View>
                   );
@@ -225,11 +226,11 @@ const HistoryItem = ({ item }: { item: THistory }) => {
                   marginTop: 5,
                 }}
               >
-                {plotsData.disease.map((data, index) => (
+                {plotsData.condition.map((data, index) => (
                   <LegendItem
-                    label={data.disease}
+                    label={data.condition}
                     key={index}
-                    color={data.color}
+                    color={data.frontColor}
                     dotStyle={{ width: 10, height: 10, borderRadius: 10 }}
                     labelStyle={{
                       fontSize: 10,

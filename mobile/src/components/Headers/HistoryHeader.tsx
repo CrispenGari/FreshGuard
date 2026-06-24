@@ -10,54 +10,59 @@ import HelpBottomSheet from "../BottomSheets/HelpBottomSheet";
 
 const HistoryHeader = () => {
   const { settings } = useSettingsStore();
+  const helpBottomSheetRef = React.useRef<BottomSheetModal>(null);
   return (
-    <SafeAreaView
-      style={{
-        backgroundColor: COLORS.tertiary,
-        justifyContent: "center",
-        alignItems: "center",
-      }}
-    >
-      <View
+    <>
+      <HelpBottomSheet ref={helpBottomSheetRef} />
+      <SafeAreaView
         style={{
-          paddingVertical: 10,
-          flexDirection: "row",
+          backgroundColor: COLORS.tertiary,
+          justifyContent: "center",
           alignItems: "center",
-          justifyContent: "space-between",
-          width: "100%",
-          paddingHorizontal: 20,
         }}
       >
-        <Text
+        <View
           style={{
-            textAlign: "center",
-            fontFamily: FONTS.bold,
-            color: COLORS.white,
-            fontSize: 20,
-          }}
-        >
-          History
-        </Text>
-        <TouchableOpacity
-          hitSlop={30}
-          style={{
-            backgroundColor: COLORS.secondary,
-            justifyContent: "center",
+            paddingVertical: 10,
+            flexDirection: "row",
             alignItems: "center",
-            width: 45,
-            height: 45,
-            borderRadius: 45,
-          }}
-          onPress={async () => {
-            if (settings.haptics) {
-              await onImpact();
-            }
+            justifyContent: "space-between",
+            width: "100%",
+            paddingHorizontal: 20,
           }}
         >
-          <Ionicons name="ellipsis-vertical" size={24} color={COLORS.white} />
-        </TouchableOpacity>
-      </View>
-    </SafeAreaView>
+          <Text
+            style={{
+              textAlign: "center",
+              fontFamily: FONTS.bold,
+              color: COLORS.white,
+              fontSize: 20,
+            }}
+          >
+            History
+          </Text>
+          <TouchableOpacity
+            hitSlop={30}
+            style={{
+              backgroundColor: COLORS.secondary,
+              justifyContent: "center",
+              alignItems: "center",
+              width: 45,
+              height: 45,
+              borderRadius: 45,
+            }}
+            onPress={async () => {
+              if (settings.haptics) {
+                await onImpact();
+              }
+              helpBottomSheetRef.current?.present();
+            }}
+          >
+            <Ionicons name="ellipsis-vertical" size={24} color={COLORS.white} />
+          </TouchableOpacity>
+        </View>
+      </SafeAreaView>
+    </>
   );
 };
 

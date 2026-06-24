@@ -1,4 +1,4 @@
-export const SERVER_BASE_URL = `http://10.20.63.120:8080/api/v1/product`;
+export const SERVER_BASE_URL = `http://192.168.250.128:8000/api/v1/product`;
 export const IMAGE_BASE_URL = `${SERVER_BASE_URL}/storage`;
 
 export const COLORS = {

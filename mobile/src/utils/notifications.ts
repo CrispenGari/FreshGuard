@@ -15,7 +15,6 @@ export const scheduleDailyNotification = ({
     content: {
       title,
       body,
-
       badge: 1,
     },
     trigger: {
@@ -29,7 +28,7 @@ export const scheduleDailyNotification = ({
 export const registerForPushNotificationsAsync = async () => {
   let token;
   if (Platform.OS === "android") {
-    await Notifications.setNotificationChannelAsync("agrisenseai_reminder", {
+    await Notifications.setNotificationChannelAsync("freshguard_reminder", {
       name: "A channel is needed for the permissions prompt to appear",
       importance: Notifications.AndroidImportance.MAX,
       vibrationPattern: [0, 250, 250, 250],

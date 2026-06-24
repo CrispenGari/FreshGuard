@@ -31,7 +31,7 @@ const Form = () => {
             fontSize: 25,
           }}
         >
-          Check Plant Health
+          Check for Product Freshness
         </Text>
         <Text
           style={{
@@ -39,14 +39,13 @@ const Form = () => {
             color: COLORS.black,
           }}
         >
-          Snap or upload a leaf image, and AgriSense AI will identify the crop
-          and detect possible disease, pest, or healthy conditions using AI. Get
-          fast predictions, confidence scores, and visual explanations to
-          support smarter crop health decisions.
+          Use our AI-powered tool to check the freshness of your produce. Simply
+          take a photo of your product and let our AI analyze it for you. Get
+          instant results and make informed decisions about your produce.
         </Text>
       </View>
       <Button
-        title="Check Plant Health"
+        title="Check Product Freshness"
         Icon={
           <MaterialIcons
             name="online-prediction"

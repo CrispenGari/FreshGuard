@@ -1,4 +1,4 @@
-import { COLORS, FONTS } from "@/src/constants";
+import { APP_NAME, COLORS, FONTS } from "@/src/constants";
 import { useSettingsStore } from "@/src/store/settingsStore";
 import { onImpact } from "@/src/utils";
 import { Ionicons } from "@expo/vector-icons";
@@ -98,42 +98,101 @@ const PPBottomSheet = React.forwardRef<BottomSheetModal, {}>(({}, ref) => {
             lineHeight: 26,
           }}
         >
-          Your privacy matters to us. AgriSense AI is designed to support
-          mobile-based crop identification and plant disease detection while
-          respecting and protecting your information.
+          {APP_NAME} is a mobile-based application that uses AI-powered image
+          analysis and QR code scanning to detect the freshness condition of a
+          wide range of fruits and vegetables and to support retail supply chain
+          decisions. This Privacy Policy explains how {APP_NAME} handles
+          information when you use the app.
           {"\n\n"}
-          AgriSense AI may process images that you capture or upload in order to
-          identify the crop type and detect possible disease, pest, or healthy
-          conditions. These images are used only to generate predictions and,
-          when enabled, Grad-CAM visual explanations.
+          {APP_NAME} is designed to operate with minimal collection of personal
+          information. The app does not require you to create an account,
+          provide your name, email address, or any other identifying details in
+          order to use the core scanning and classification features.
           {"\n\n"}
-          The app may collect limited information needed for core functionality,
-          such as uploaded image details, prediction results, confidence scores,
-          generated explanation images, and basic usage information used to
-          improve the app experience.
+          When you capture or upload an image of a fruit or vegetable, the image
+          is processed for the purpose of identifying the produce type and
+          predicting whether it is fresh or rotten. Image processing may occur
+          on your device or on a secure backend service, depending on the
+          deployment mode in use. Images submitted for classification are used
+          solely for prediction and are not used to identify you as an
+          individual.
           {"\n\n"}
-          AgriSense AI does not sell, rent, or trade your personal information.
-          Any information processed by the app is used only to support
-          prediction services, improve system performance, protect the platform,
-          and provide a better user experience.
+          When you scan a QR code attached to a product or batch, {
+            APP_NAME
+          }{" "}
+          retrieves supply chain information such as product ID, produce type,
+          batch number, supplier or farm name, harvest date, delivery date,
+          storage location, expiry estimate, and retail branch or warehouse
+          identifier. This information relates to the product and the supply
+          chain, not to you as a user.
           {"\n\n"}
-          When Grad-CAM explanation is enabled, the system may temporarily store
-          generated images such as the original uploaded image, Grad-CAM
-          heatmap, and highlighted attention region so that they can be
-          displayed in the app.
+          When you log an inspection, mark a product as spoiled, or generate a
+          spoilage report, {APP_NAME} may store the prediction result,
+          confidence score, scan timestamp, QR-linked batch information, and the
+          recommended action. These records are kept to support inventory
+          accuracy, traceability, supplier accountability, and quality-control
+          reporting.
           {"\n\n"}
-          AgriSense AI does not require user authentication. The app does not
-          collect or store passwords, login credentials, or external account
-          details.
+          {APP_NAME} may request access to your device camera to capture images
+          of produce and to scan QR codes. Camera access is used only while the
+          relevant scanning feature is active. {APP_NAME} does not record video,
+          audio, or background imagery outside of the scanning workflow.
           {"\n\n"}
-          We aim to protect stored and processed data using reasonable security
-          measures. You remain in control of the images you choose to upload and
-          should avoid uploading images that contain private or unrelated
-          personal information.
+          {APP_NAME} may request access to your device storage if you choose to
+          upload an existing image instead of capturing a new one. Only the
+          image you select is read by the app, and it is used only for
+          classification.
           {"\n\n"}
-          By using AgriSense AI, you agree to this Privacy Policy. This policy
-          may be updated from time to time to reflect improvements to the app,
-          changes in services, or legal requirements.
+          {APP_NAME} may collect limited technical information such as device
+          type, operating system version, app version, and anonymous usage
+          events. This information is used to diagnose errors, monitor model
+          performance in real conditions, and improve the app. It is not used to
+          identify you personally.
+          {"\n\n"}
+          {APP_NAME} may communicate with a backend service to retrieve
+          QR-linked batch information, submit spoilage reports, update inventory
+          records, and notify suppliers or supply chain managers. Data
+          transmitted between the app and the backend is intended to be sent
+          over secure channels. However, no method of transmission or storage is
+          completely secure, and users should not rely on the app for highly
+          sensitive information.
+          {"\n\n"}
+          {APP_NAME} does not sell, rent, or trade your information to third
+          parties. Supply chain information collected through QR scanning and
+          spoilage reporting may be shared with the operator of the supply chain
+          database, including farm or supplier representatives, warehouse staff,
+          retail managers, and quality-control officers, for legitimate
+          operational purposes.
+          {"\n\n"}
+          Inspection records, spoilage reports, and QR-linked batch data may be
+          retained for the period required to support traceability, supplier
+          performance tracking, audit, and food safety review. Images submitted
+          for classification may be retained only for the period needed to
+          generate the prediction and any associated explanation, unless you
+          explicitly consent to their use for model improvement.
+          {"\n\n"}
+          {APP_NAME} is not intended for use by children. The app is intended
+          for use by farmers, retail staff, warehouse personnel, supply chain
+          managers, students, researchers, and other adults engaged in
+          agricultural or supply chain activities.
+          {"\n\n"}
+          You are responsible for the images and content you submit through{" "}
+          {APP_NAME}. You should not upload images that contain personal
+          information, identifiable individuals, sensitive documents, or content
+          unrelated to fruits, vegetables, produce quality, or supply chain
+          inspection.
+          {"\n\n"}
+          This Privacy Policy may be updated from time to time to reflect
+          changes in the app, in supply chain integrations, in legal
+          requirements, or in platform policies. Continued use of {
+            APP_NAME
+          }{" "}
+          after such updates indicates your acceptance of the revised Privacy
+          Policy.
+          {"\n\n"}
+          By using {APP_NAME}, you acknowledge that you have read and understood
+          this Privacy Policy and agree to the handling of information as
+          described above.
         </Text>
         <Text
           style={{

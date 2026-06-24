@@ -262,13 +262,13 @@ const Page = () => {
               }
               await Share.share(
                 {
-                  url: "https://github.com/CrispenGari/AgriSense-AI",
+                  url: "https://github.com/CrispenGari/FreshGuard",
                   message:
-                    "An application for crop disease detection: Download at https://github.com/CrispenGari/AgriSense-AI",
-                  title: "Share AgriSense AI with a Friend",
+                    "An application for fresh produce management: Download at https://github.com/CrispenGari/FreshGuard",
+                  title: "Share Fresh Guard with a Friend",
                 },
                 {
-                  dialogTitle: "Share AgriSense AI",
+                  dialogTitle: "Share Fresh Guard with a Friend",
                   tintColor: COLORS.tertiary,
                 },
               );
@@ -286,7 +286,7 @@ const Page = () => {
               }
               await rateApp();
             }}
-            title={"Rate AgriSense AI"}
+            title={"Rate Fresh Guard"}
             Icon={
               <Ionicons name="star-outline" size={24} color={COLORS.black} />
             }
@@ -298,7 +298,7 @@ const Page = () => {
               }
               helpBottomSheetRef.current?.present();
             }}
-            title={"How does AgriSense AI work"}
+            title={"How does Fresh Guard work"}
             Icon={<Ionicons name="help" size={24} color={COLORS.black} />}
           />
           <SettingItem
@@ -319,11 +319,11 @@ const Page = () => {
                 await onImpact();
               }
               const res = await Linking.canOpenURL(
-                "https://github.com/CrispenGari/AgriSense-AI/issues",
+                "https://github.com/CrispenGari/FreshGuard/issues",
               );
               if (res) {
                 Linking.openURL(
-                  "https://github.com/CrispenGari/AgriSense-AI/issues",
+                  "https://github.com/CrispenGari/FreshGuard/issues",
                 );
               }
             }}

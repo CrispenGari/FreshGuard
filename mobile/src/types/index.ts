@@ -1,29 +1,3 @@
-export interface TPrediction {
-  plant_prediction: TPlantprediction;
-  plant_probabilities: TPlantprediction[];
-  disease_prediction: TPlantprediction;
-  disease_probabilities: TPlantprediction[];
-  pipeline: TPipeline;
-  explanation: TExplanation;
-}
-
-export interface TExplanation {
-  gradcam: string;
-  bbox: string;
-  original: string;
-}
-
-export interface TPipeline {
-  predicted_plant: string;
-  selected_disease_model: string;
-}
-
-export interface TPlantprediction {
-  label: number;
-  class_label: string;
-  probability: number;
-}
-
 export interface TInferenceResponse {
   time: number;
   ok: boolean;
@@ -31,6 +5,26 @@ export interface TInferenceResponse {
   prediction: TPrediction;
   size: string;
   id: string;
+}
+
+interface TPrediction {
+  fruit_prediction: TFruitprediction;
+  fruit_probabilities: TFruitprediction[];
+  condition_prediction: TFruitprediction;
+  condition_probabilities: TFruitprediction[];
+  pipeline: TPipeline;
+}
+
+interface TPipeline {
+  predicted_fruit: string;
+  selected_condition_model: string;
+  condition_classes: string[];
+}
+
+interface TFruitprediction {
+  label: number;
+  class_label: string;
+  probability: number;
 }
 
 export type THistory = TInferenceResponse & {

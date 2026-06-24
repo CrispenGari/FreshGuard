@@ -66,7 +66,7 @@ const ResultsHeader = () => {
                 fontSize: 20,
               }}
             >
-              Crop Health Results
+              Product Freshness Results
             </Text>
             <Text
               style={{
@@ -75,8 +75,7 @@ const ResultsHeader = () => {
                 color: COLORS.white,
               }}
             >
-              Review the crop identified by AgriSense AI, the detected disease
-              and pest condition.
+              Get insights into the freshness of your product.
             </Text>
           </View>
           <TouchableOpacity

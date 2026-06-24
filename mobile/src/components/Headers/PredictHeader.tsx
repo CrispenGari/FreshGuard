@@ -66,7 +66,7 @@ const PredictHeader = () => {
                 fontSize: 20,
               }}
             >
-              Predict Crop Health
+              Check Product Freshness
             </Text>
             <Text
               style={{
@@ -75,7 +75,8 @@ const PredictHeader = () => {
                 color: COLORS.white,
               }}
             >
-              What is the health condition of my plant?
+              Instantly check the freshness of your produce with our AI-powered
+              tool.
             </Text>
           </View>
           <TouchableOpacity
