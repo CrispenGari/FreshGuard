@@ -26,6 +26,7 @@ The system is built using lightweight deep learning models (MobileNetV3) for fas
 
 ### Major Project Structure
 
+```shell
 FreshGuard/
 │
 ├── server/ # FastAPI backend
@@ -50,7 +51,7 @@ FreshGuard/
 ├── requirements.txt
 └── README.md
 
----
+```
 
 ### Backend Setup
 
